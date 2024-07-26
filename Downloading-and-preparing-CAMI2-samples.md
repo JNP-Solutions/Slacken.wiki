@@ -2,7 +2,7 @@ Relevant scripts are in [/scripts/cami2](../../tree/master/scripts/cami2).
 
 ### Downloading
 
-Use the script `download_cami2.sh`. Edit as necessary to get the desired samples and reference mappings.
+The script `download_cami2.sh` should be used. Edit as necessary to get the desired samples and reference mappings.
 
 For the script to work, it is necessary to install `seqkit` and have this tool in the path (for deinterleaving paired-end samples).
 This will move the /1 and /2 ends of mate pairs into separate files, which is necessary for Slacken.
@@ -10,7 +10,7 @@ The script will automatically upload the samples to s3.
 
 ### Filtering
 
-Use `filterReads.sh`. This is a local spark job. Edit the file as necessary to set the path to Spark.
+The script `filterReads.sh` should be used. This is a local spark job. Edit the file as necessary to set the path to Spark.
 The relevant code is in `com.jnpersson.slacken.analysis.FilterReadIDs`.
 
 Filtering is done using a specific taxonomy and a specific taxonomic level (by default Species).
@@ -32,7 +32,7 @@ Sample${i}_fids.txt will contain the resulting filtered read IDs. Finally the fi
 ### Reference kreport
 
 The CAMISIM mapping can be converted into a kreport.txt file, which can be used as a reference.
-Use `c2kreport.sh`. This is a local spark job. Edit the file as necessary to set the path to Spark.
+The script `c2kreport.sh` should be used for this. This is a local spark job. Edit the file as necessary to set the path to Spark.
 The relevant code is in `com.jnpersson.slacken.analysis.CAMIToKrakenReport`.
 
 Example:
