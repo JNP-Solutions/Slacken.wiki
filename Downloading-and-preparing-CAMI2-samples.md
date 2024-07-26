@@ -1,0 +1,47 @@
+Relevant scripts are in scripts/cami2.
+
+### Downloading
+
+Use the script `download_cami2.sh`. Edit as necessary to get the desired samples.
+
+For the script to work, it is necessary to install `seqkit` and have this tool in the path (for deinterleaving paired-end samples).
+The script will automatically upload the samples to s3.
+
+### Filtering
+
+Use `filterReads.sh`. This is a local spark job. Edit the file as necessary to set the path to Spark.
+The relevant code is in `com.jnpersson.slacken.analysis.FilterReadIDs`.
+
+Filtering is done using a specific taxonomy and a specific taxonomic level (by default Species).
+
+Example:
+
+```
+for ((i=0; i <10; i++))                                     
+do                
+./filterReads.sh cami2/plant_associated/mapping/sample${i}_mapping.tsv path/to/taxonomy species > cami2/plant_associated/mapping/sample${i}_fids.txt
+done
+```
+
+Sample${i}_fids.txt will contain the resulting filtered read IDs. Finally the filtering may be done using `seqkit`:
+
+`seqkit grep -f sample0_fids.txt anonymous_reads.part_001.fq > anonymous_reads.part_001.f.fq`
+
+
+### Reference kreport
+
+The CAMISIM mapping can be converted into a kreport.txt file, which can be used as a reference.
+The relevant code is in `com.jnpersson.slacken.analysis.CAMIToKrakenReport`.
+Use `c2kreport.sh`. This is a local spark job. Edit the file as necessary to set the path to Spark.
+
+Example:
+```
+for ((i = 0; i < 10; i++))                                  
+do                
+cat sample${i}_mapping.tsv | c2kreport.sh path/to/taxonomy Species > sample${i}_kreport.txt
+done
+```
+
+
+
+
