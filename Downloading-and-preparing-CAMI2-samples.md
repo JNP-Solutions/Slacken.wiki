@@ -1,4 +1,4 @@
-Relevant scripts are in scripts/cami2.
+Relevant scripts are in [/scripts/cami2](../../tree/master/scripts/cami2).
 
 ### Downloading
 
@@ -31,8 +31,8 @@ Sample${i}_fids.txt will contain the resulting filtered read IDs. Finally the fi
 ### Reference kreport
 
 The CAMISIM mapping can be converted into a kreport.txt file, which can be used as a reference.
-The relevant code is in `com.jnpersson.slacken.analysis.CAMIToKrakenReport`.
 Use `c2kreport.sh`. This is a local spark job. Edit the file as necessary to set the path to Spark.
+The relevant code is in `com.jnpersson.slacken.analysis.CAMIToKrakenReport`.
 
 Example:
 ```
