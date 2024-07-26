@@ -10,10 +10,11 @@ The script will automatically upload the samples to s3.
 
 ### Filtering
 
-The script `filterReads.sh` should be used. This is a local spark job. Edit the file as necessary to set the path to Spark.
-The relevant code is in `com.jnpersson.slacken.analysis.FilterReadIDs`.
+CAMI2 samples can be filtered to remove the ones that have no reference mapping at a given taxonomy level, e.g. Species. It is not necessary to also filter the reference mapping - it is allowed to be a superset.
 
-Filtering is done using a specific taxonomy and a specific taxonomic level (by default Species).
+The script `filterReads.sh` runs a local spark job for this procedure. Edit the file as necessary to set the path to Spark.
+
+The relevant code is in `com.jnpersson.slacken.analysis.FilterReadIDs`.
 
 Example:
 
@@ -32,7 +33,9 @@ Sample${i}_fids.txt will contain the resulting filtered read IDs. Finally the fi
 ### Reference kreport
 
 The CAMISIM mapping can be converted into a kreport.txt file, which can be used as a reference.
-The script `c2kreport.sh` should be used for this. This is a local spark job. Edit the file as necessary to set the path to Spark.
+
+The script `c2kreport.sh` runs a local spark job for this procedure. Edit the file as necessary to set the path to Spark.
+
 The relevant code is in `com.jnpersson.slacken.analysis.CAMIToKrakenReport`.
 
 Example:
