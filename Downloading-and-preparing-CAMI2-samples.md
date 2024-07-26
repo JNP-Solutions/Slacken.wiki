@@ -2,7 +2,7 @@ Relevant scripts are in scripts/cami2.
 
 ### Downloading
 
-Use the script `download_cami2.sh`. Edit as necessary to get the desired samples.
+Use the script `download_cami2.sh`. Edit as necessary to get the desired samples and reference mappings.
 
 For the script to work, it is necessary to install `seqkit` and have this tool in the path (for deinterleaving paired-end samples).
 The script will automatically upload the samples to s3.
