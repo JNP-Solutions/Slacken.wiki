@@ -8,3 +8,5 @@ Welcome to the Slacken wiki!
 [[Classification]]
 
 [[Comparison]]
+
+[[AWS best practices]]
