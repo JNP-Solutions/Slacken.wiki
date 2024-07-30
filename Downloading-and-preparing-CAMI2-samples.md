@@ -46,6 +46,9 @@ cat sample${i}_mapping.tsv | c2kreport.sh path/to/taxonomy Species > sample${i}_
 done
 ```
 
+### Generating a "gold set" of taxa 
+
+`cat sample*_mapping.tsv| grep -v tax_id | cut -f3 | sort | uniq > gold_set.txt`
 
 
 
