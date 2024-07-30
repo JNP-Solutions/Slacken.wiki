@@ -48,7 +48,9 @@ done
 
 ### Generating a "gold set" of taxa 
 
-`cat sample*_mapping.tsv| grep -v tax_id | cut -f3 | sort | uniq > gold_set.txt`
+Gold sets are generated for each sample by download_cami2.sh. They may be combined in the following way:
+
+`cat gold_set_*.tsv| sort | uniq > gold_set_all.txt`
 
 
 
