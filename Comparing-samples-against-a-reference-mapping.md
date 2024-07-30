@@ -24,9 +24,23 @@ Overall metrics for each classification, including all of the above values, are 
 
 ## Syncing output and running Bracken, post-Bracken comparison
 
+The script `scripts/comparison/sync_output.sh` performs the following tasks: 
+
+* Copy kreports and MappingComparison metrics from scratch to the local filesystem for long-term storage
+* Run Bracken on the resulting kreports
+* Compares Bracken outputs against the reference kreport using `scripts/comparison/compare_bracken_kraken` for each sample
+
+Like the `compare` step above, this will generate one line of tab-separated data for each bracken output analysed. These outputs are then ready to be concatenated into a tsv file.
+
 ## Concatenating output
 
+`scripts/comparison/join_metrics.sh` will do this. For example, for pre-Bracken outputs (ending in *metrics.tsv):
 
+`scripts/comparison/join_metrics.sh $(find plant_associated_v2 -name "*_metrics.tsv") > plant_metrics.tsv`
+
+For post-bracken outputs (ending in *bmetrics.tsv):
+
+`scripts/comparison/join_metrics.sh $(find plant_associated_v2 -name "*_bmetrics.tsv") > plant_bmetrics.tsv`
 
 
 
