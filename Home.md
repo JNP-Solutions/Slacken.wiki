@@ -10,3 +10,5 @@ Welcome to the Slacken wiki!
 [[Comparing samples against a reference mapping]]
 
 [[AWS best practices]]
+
+[[Slacken 2 commands]]
