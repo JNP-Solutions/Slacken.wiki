@@ -6,7 +6,7 @@ By default, the classification jobs will generate two kinds of output: a kraken-
 For example, a job that classifies 10 samples and that has been given the flag `-o  -o s3://onr-emr/scratch/classified/cami2/plant_associated/rspc_gold_35_31_s7` will generate, for each sample S0, S1... the following files:
 
 * `s3://onr-emr/scratch/classified/cami2/strain/rspc_gold_35_31_s7_c0.00_classified/sample=S0/` - containing individual read classifications
-* `s3://onr-emr/scratch/classified/cami2/strain/rspc_gold_35_31_s7_c0.00_classified/` - containing the summary report
+* `s3://onr-emr/scratch/classified/cami2/strain/rspc_gold_35_31_s7_c0.00_classified/S0_kreport.txt` - containing the summary report
 
 This structure will be repeated for each confidence level (in the example 0.00).
 
