@@ -7,6 +7,6 @@ Welcome to the Slacken wiki!
 
 [[Classification]]
 
-[[Comparison]]
+[[Comparing samples against a reference mapping]]
 
 [[AWS best practices]]
