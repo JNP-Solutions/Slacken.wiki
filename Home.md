@@ -11,4 +11,4 @@ Welcome to the Slacken wiki!
 
 [[AWS best practices]]
 
-[[Slacken 2 commands]]
+[[Slacken commands]]
