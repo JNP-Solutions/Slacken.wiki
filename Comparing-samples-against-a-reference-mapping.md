@@ -32,6 +32,14 @@ The script `scripts/comparison/sync_output.sh` performs the following tasks:
 
 Like the `compare` step above, this will generate one line of tab-separated data for each bracken output analysed. These outputs are then ready to be concatenated into a tsv file.
 
+The script may need to be edited to configure some variables prior to the initial run.
+
+Example:
+
+`./sync_output.sh plant_associated rspc_gold_35_31_s7`
+
+where plant_associated is the sample family, and rspc_gold_35_31_s7 is the classification group name.
+
 ## Concatenating output
 
 `scripts/comparison/join_metrics.sh` will do this. For example, for pre-Bracken outputs (ending in *metrics.tsv):
