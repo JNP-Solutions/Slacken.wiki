@@ -19,7 +19,7 @@ The compare step compares a classification of an individual sample against a ref
 `submit-slacken.sh compare --help` gives basic help for the syntax of the compare command. The relevant code is in `com.jnpersson.slacken.analysis.MappingComparison`.
 
 This job will do a per-taxon comparison and a per-read comparison. The per-taxon comparison calculates FP, FN, TP etc. Note that the rules here may not be exactly the same ones as the ones Bracken uses to determine whether a taxon is present.
-The per-read classification calculates FP, FN, TP etc. and also VP ("vague" positive) as well as an index value for each read (see Wright et al 2023) measuring how many steps above the true classification a read has been classified, if it is vague.
+The per-read comparison calculates FP, FN, TP etc. and also VP ("vague" positive) as well as an index value for each read (see Wright et al 2023) measuring how many steps above the true classification a read has been classified, if it is vague.
 Overall metrics for each classification, including all of the above values, are output as a single line, so that the results of multiple compare jobs can easily be concatenated into a tsv file.
 
 ## Syncing output and running Bracken, post-Bracken comparison
