@@ -5,7 +5,7 @@ Relevant scripts are in [/scripts/cami2](../../tree/master/scripts/cami2).
 The script `download_cami2.sh` should be used. Edit as necessary to get the desired samples and reference mappings.
 
 For the script to work, it is necessary to install `seqkit` and have this tool in the path (for deinterleaving paired-end samples).
-This will move the /1 and /2 ends of mate pairs into separate files, which is necessary for Slacken.
+This will move the /1 and /2 ends of paired-end reads into separate files, which is necessary for Slacken.
 The script will automatically upload the samples to s3.
 
 ### Filtering
