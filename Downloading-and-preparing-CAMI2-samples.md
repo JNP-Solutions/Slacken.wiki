@@ -1,4 +1,4 @@
-Relevant scripts are in [/scripts/cami2](../../tree/master/scripts/cami2).
+Relevant scripts are in [/scripts/cami2](../tree/master/scripts/cami2).
 
 ### Downloading
 
