@@ -1,12 +1,13 @@
 ## File formats
 
+Below we assume that the data being analysed is stored in the bucket `s3://bucket`. 
 
 By default, the classification jobs will generate two kinds of output: a kraken-style `kreport.txt` and classification information for each read (`.txt.gz`). These files mimic the output formats of Kraken 2.
 
-For example, a job that classifies 10 samples and that has been given the flag `-o  -o s3://onr-emr/scratch/classified/cami2/plant_associated/rspc_gold_35_31_s7` will generate, for each sample S0, S1... the following files:
+For example, a job that classifies 10 samples and that has been given the flag `-o  -o s3://bucket/scratch/classified/cami2/plant_associated/rspc_gold_35_31_s7` will generate, for each sample S0, S1... the following files:
 
-* `s3://onr-emr/scratch/classified/cami2/strain/rspc_gold_35_31_s7_c0.00_classified/sample=S0/` - containing individual read classifications
-* `s3://onr-emr/scratch/classified/cami2/strain/rspc_gold_35_31_s7_c0.00_classified/S0_kreport.txt` - containing the summary report
+* `s3://bucket/scratch/classified/cami2/strain/rspc_gold_35_31_s7_c0.00_classified/sample=S0/` - containing individual read classifications
+* `s3://bucket/scratch/classified/cami2/strain/rspc_gold_35_31_s7_c0.00_classified/S0_kreport.txt` - containing the summary report
 
 This structure will be repeated for each confidence level (in the example 0.00).
 
@@ -18,7 +19,7 @@ The compare step compares a classification of an individual sample against a ref
 
 `submit-slacken.sh compare --help` gives basic help for the syntax of the compare command. The relevant code is in `com.jnpersson.slacken.analysis.MappingComparison`.
 
-This job will do a per-taxon comparison and a per-read comparison. The per-taxon comparison calculates FP, FN, TP etc. Note that the rules here may not be exactly the same ones as the ones Bracken uses to determine whether a taxon is present.
+This job will do a per-taxon comparison and a per-read comparison. The per-taxon comparison calculates FP, FN, TP etc. 
 The per-read comparison calculates FP, FN, TP etc. and also VP ("vague" positive) as well as an index value for each read (see Wright et al 2023) measuring how many steps above the true classification a read has been classified, if it is vague.
 Overall metrics for each classification, including all of the above values, are output as a single line, so that the results of multiple compare jobs can easily be concatenated into a tsv file.
 
