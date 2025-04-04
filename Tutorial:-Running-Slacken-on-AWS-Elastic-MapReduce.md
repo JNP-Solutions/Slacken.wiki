@@ -10,3 +10,4 @@
 
 ## Running the step
 
+## Submitting steps from the CLI with slacken-aws.sh
