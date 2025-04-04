@@ -1,4 +1,4 @@
-Welcome to the Slacken wiki!
+Welcome to the Slacken wiki.
 
 
 [[Downloading and preparing CAMI2 samples]]
