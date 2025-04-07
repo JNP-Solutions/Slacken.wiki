@@ -11,7 +11,7 @@ We will assume familiarity with the basic concepts of Kraken 2 sample classifica
 
 Create an account on Amazon Web Services. [This link](https://aws.amazon.com/free/free-tier/) leads to the free account signup. For some of the steps described here, it may be necessary to add payment details and to expand your quotas beyond what the free tier allows.
 
-We will be concerned mainly with the following parts of AWS
+We will be concerned mainly with the following parts of AWS:
 
 * EC2, which runs virtual machines,
 * S3, which is a cloud data storage platform,
