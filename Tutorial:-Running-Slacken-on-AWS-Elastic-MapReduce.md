@@ -11,11 +11,13 @@ We will assume familiarity with the basic concepts of Kraken 2 sample classifica
 
 Create an account on Amazon Web Services. [This link](https://aws.amazon.com/free/free-tier/) leads to the free account signup. For some of the steps described here, it may be necessary to add payment details and to expand your quotas beyond what the free tier allows.
 
-We will be concerned mainly with the following parts of AWS:
+We will be concerned with the following parts of AWS:
 
 * EC2, which runs virtual machines,
 * S3, which is a cloud data storage platform,
-* EMR (Elastic MapReduce), which runs big data analytics on clusters. EMR will automatically configure and create clusters consisting of EC2 VMs, and these will read and write data both to/from their local disk (physically on the machines) and S3. 
+* EMR (Elastic MapReduce), which runs big data analytics on clusters. EMR will automatically configure and create clusters consisting of EC2 VMs, and these will read and write data both to/from their local disk (physically on the machines) as well as S3. 
+
+The following guide describes how to get started with AWS EMR: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html
 
 ## Quotas
 
