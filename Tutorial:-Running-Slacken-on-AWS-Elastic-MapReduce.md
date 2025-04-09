@@ -21,12 +21,40 @@ The following guide describes how to get started with AWS EMR: https://docs.aws.
 
 ## Quotas
 
-## Storing samples in an S3 bucket
+## Database and samples
+
+For Slacken to run efficiently, the database and the sample should live in the same region, to avoid slow network traffic between regions.
+
+Create an S3 bucket in the region where you want to run your cluster. We are storing the public databases in us-east-1, so if you intend to use those, us-east-1 would be our recommended region. However, charges vary by region. If you use a different region, you have the option to copy our database to that region before running the job.
+
+Copy database using CLI
+
+Samples must be uncompressed fastq files (extension .fastq or .fq). Compression, such as .gz or .bz2, is currently not supported. 
+
+Upload using GUI
+
+Upload using CLI
 
 ## Creating a cluster
 
+OS and CPU
+
+Machine types 
+
+Permissions
+
+If the cluster doesn't start 
+
 ## Adding the step
 
+Spark job with arguments
+
 ## Running the step
+
+Viewing the output
+
+Monitoring the cluster
+
+If the step fails
 
 ## Submitting steps from the CLI with slacken-aws.sh
