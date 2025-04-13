@@ -1,5 +1,7 @@
 This tutorial will guide you through how do classify NGS samples using Slacken on AWS Elastic MapReduce (EMR). 
 
+(This page is still under construction.)
+
 EMR provides scalable clusters that can run many kinds of big data analytics, among them Spark jobs. For the user, the benefit of running on AWS EMR is that we can deploy large clusters. A large number of machines can operate in parallel, being billed per CPU-second. A cluster with 256 CPUs running for 1 hour will cost as much as a cluster with 512 CPUs running for 30 minutes. Large workloads can thus be completed quickly.
 
 Please note that most of the steps described here will incur some kind of cost. We are not affiliated with Amazon and do not receive money when you use their services or follow the steps described in this tutorial.
