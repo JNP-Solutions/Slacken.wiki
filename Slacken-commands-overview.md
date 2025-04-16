@@ -1,6 +1,7 @@
-For reference, this is the complete output of `slacken.sh --help`, current as of version 1.0.0.
+For reference, this is the complete output of `slacken.sh --help`, current as of version 1.1.0.
 
 ```
+Slacken 1.1.0 (c) 2019-2025 Johan Nyström-Persson
 Usage:
   -k, --k  <arg>            Length of each k-mer (default 35)
   -m, --m  <arg>            Width of minimizers (default 31)
@@ -16,22 +17,24 @@ Usage:
   -v, --version             Show version of this program
 
 Subcommand: taxonIndex
-Taxonomic minimizer-LCA index functions
+Build and use taxonomic minimizer-LCA indexes for classifying sequences.
   -h, --help   Show help message
 
  trailing arguments:
   location (required)   Path to location where index is stored
 
 Subcommand: taxonIndex build
-Build a new index (library) from genomes
+Build a new index from genomes with taxa.
   -l, --library  <arg>   Location of sequence files (directory containing
                          library/)
   -h, --help             Show help message
 
 Subcommand: taxonIndex classify
-Classify genomic sequences
+Classify genomic sequences.
   -c, --confidence  <arg>...   Confidence thresholds (default 0.0, should be a
                                space separated list with values in [0, 1])
+  -d, --detailed               Output detailed results for individual reads
+      --nodetailed
   -m, --minHits  <arg>         Minimum hit groups (default 2)
   -o, --output  <arg>          Output location
   -p, --paired                 Inputs are paired-end reads
@@ -45,7 +48,7 @@ Classify genomic sequences
   in-files (required)   Sequences to be classified
 
 Subcommand: taxonIndex classify dynamic
-Two-step classification with dynamic index
+Two-step classification using a static and a dynamic index (built on the fly).
   -b, --bracken-length  <arg>     Read length for building bracken weights
       --classify-with-gold        Instead of detecting taxa, construct a dynamic
                                   library using the gold taxon set
@@ -75,24 +78,24 @@ Two-step classification with dynamic index
   dyn-in-files (required)   Sequences to be classified
 
 Subcommand: taxonIndex brackenWeights
-Generate a weights file (kmer_distrib) for use with Bracken
+Generate a weights file (kmer_distrib) for use with Bracken.
   -l, --library  <arg>    Location of sequence files (directory containing
                           library/)
   -r, --read-len  <arg>   Read length (default 100)
   -h, --help              Show help message
 
 Subcommand: taxonIndex stats
-Get index statistics, optionally checking a genome library for coverage
+Get index statistics, optionally checking a genome library for coverage.
   -l, --library  <arg>   Location of sequence files (directory containing
                          library/) for coverage check
   -h, --help             Show help message
 
 Subcommand: taxonIndex histogram
-Get index statistics as a histogram
+Get index statistics as histograms (minimizers by taxonomic depth, and taxa by taxonomic depth).
   -h, --help   Show help message
 
 Subcommand: taxonIndex report
-Generate an index contents report
+Generate an index contents report (inspect the index).
       --labels  <arg>    Labels file to check for missing nodes
   -l, --library  <arg>   Location of sequence files (directory containing
                          library/)
@@ -100,7 +103,7 @@ Generate an index contents report
   -h, --help             Show help message
 
 Subcommand: compare
-Compare classifications
+Compare classifications against a reference mapping.
   -h, --header                 Reference mapping has a header line
       --noheader
   -i, --id-col  <arg>          Read ID column in reference
@@ -111,4 +114,5 @@ Compare classifications
   -T, --taxon-col  <arg>       Taxon column in reference
   -t, --test-files  <arg>...   Mapping files to compare
       --help                   Show help message
+
 ```
