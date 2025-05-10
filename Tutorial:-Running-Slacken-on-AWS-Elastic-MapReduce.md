@@ -35,7 +35,7 @@ The following quotas (under the Elastic Compute Cloud (EC2) section) may need to
 
 Increasing these quotas for both spot and on-demand instances gives us more flexibility to configure the EMR cluster using any mix of the two types.
 
-If these are less than 80, submit a request to increase it. (This may take a couple of days as it may have to be reviewed by Amazon.)
+If these are less than 80, submit a request to increase it. (This may take a couple of days as it may have to be reviewed by Amazon.) The quotas are separate for each region, so make sure to request quota for the region you intend to run the cluster in (if in doubt, we recommend us-east-1 for this tutorial since the databases are hosted there).
 
 Depending on your AWS account, you may also discover as you go along that additional quotas need to be increased. This is a one-time setup process that will need to be done the first time you run an EMR cluster.
 
@@ -68,15 +68,17 @@ There is also an additional cost for running EMR itself, and costs are different
 
 In the **EMR** section of the AWS Console, go to **Clusters** and click **Create cluster**. We will now configure a cluster for the Slacken job. After the cluster has been configured once, the same configuration can easily be reused in the future.
 
+Before filling out any other fields, make sure you select the region you want to create your cluster in (in the upper right corner).
+
 ### Name and applications
 
 **Name**: Slacken cluster
 
 **EMR release**: We have tested with EMR 7.8.0. Later versions may also work.
 
-**Application bundle**: Custom
+**Application bundle**: Spark interactive
 
-Next you will get to tick a series of boxes to select the software to be included on the cluster. We need the following: **Amazon CloudWatchAgent** (for monitoring), and **Spark**. Everything else should be deselected.
+Next you will get to tick a series of boxes to select the software to be included on the cluster. We need the following: **Amazon CloudWatchAgent** (for monitoring), **Hadoop**, and **Spark**. Everything else should be deselected.
 
 **Operating system options**: Amazon Linux release
 
@@ -112,20 +114,56 @@ If you select _use spot purchasing option_, then spot pricing will be used, whic
 
 ### Identity and Access Management (IAM) roles
 
-**Amazon EMR service role**: Choose to create a new service role if you do not already have one. Leave the default settings for the new role as they are.
+**Amazon EMR service role**: Choose to create a new service role. Leave the default settings for the new role as they are.
 
 **EC2 instance profile for EMR**: Create a new instance profile. Here we will provide a list of S3 buckets that the cluster will need access to. Add these buckets: `s3://slacken-sbi` (for public Slacken databases) and `s3://my-bucket`, where `s3://my-bucket` is your own preexisting bucket for storing input and output data.
 
+Now you are ready to click **create cluster**. If any error messages occur, go back and resolve them before trying again. If the cluster fails to be created, make sure it is fully terminated before trying to create it again, as you will otherwise run out of quota (it is helpful to wait a few minutes between clusters).
+
 ## Adding the step
 
-Spark job with arguments
+Now that we have a running cluster, we will add a step to classify reads from NGS samples.
 
-## Running the step
+While viewing the running cluster (still under the EMR section in the AWS console) go to the **Steps** tab. Click **Add step**.
 
-Viewing the output
+The step type will be a **Custom JAR**. For the name, type Slacken.
 
-Monitoring the cluster
+**Step type**: Spark Application
 
-If the step fails
+**Name**: Slacken
+
+**Application location**: 
+
+```
+s3://slacken-sbi/Slacken-assembly-1.1.0.jar
+```
+
+**Spark-submit options**:
+
+```
+--class com.jnpersson.slacken.Slacken
+```
+
+**Arguments**:
+
+```
+taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 -o s3://my-bucket/cami2/sample0 -p 
+s3://slacken-sbi/cami2/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/sample0/anonymous_reads.part_002.fq 
+```
+
+Of course, if you uploaded your own samples to an S3 bucket (as uncompressed fasta or fastq files), you can provide their location here.
+
+Click Add Step.
+
+## If the step fails
+
+## Viewing the output
+
+## Monitoring the cluster
+
+## 2-step classification
+
+You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../../).
 
 ## Submitting steps from the CLI with slacken-aws.sh
+
