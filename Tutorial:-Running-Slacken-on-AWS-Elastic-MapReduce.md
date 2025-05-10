@@ -7,21 +7,25 @@ EMR provides scalable clusters that can run many kinds of big data analytics, am
 Please note that most of the steps described here will incur some kind of cost. We are not affiliated with Amazon and do not receive money when you use their services or follow the steps described in this tutorial.
 
 This tutorial is written from the point of view of users who know Kraken 2 but are unfamiliar with Spark and EMR.
-We will assume familiarity with the basic concepts of Kraken 2 sample classification. It is also helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud. We assume only very basic familiarity with AWS (basic experience using EC2 and S3 would be helpful).
+We will assume familiarity with the basic concepts of Kraken 2 sample classification. It is also helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud. Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful.
 
 ## Prerequisites
 
 Create an account on Amazon Web Services. [This link](https://aws.amazon.com/free/free-tier/) leads to the free account signup. For some of the steps described here, it may be necessary to add payment details and to expand your quotas beyond what the free tier allows.
 
-We will be concerned with the following parts of AWS:
+For this tutorial, we will need the following parts of AWS:
 
-* EC2, which runs virtual machines,
-* S3, which is a cloud data storage platform,
-* EMR (Elastic MapReduce), which runs big data analytics on clusters. EMR will automatically configure and create clusters consisting of EC2 VMs, and these will read and write data both to/from their local disk (physically on the machines) as well as S3. 
+* EC2, which runs virtual machines where the actual computation will be happening.
+* S3, which is a cloud data storage platform. Data stored in S3 persists even when EC2 instances are shut down. This is where we will store the input data: the taxonomic index and NGS samples, as well as the output data: classified reads and taxonomic reports.
+* EMR (Elastic MapReduce), which runs big data analytics on clusters. EMR will automatically configure and create clusters consisting of EC2 VMs, to which we can submit Spark jobs such as Slacken. The clusters will only exist for the duration of our jobs.
 
 The following guide describes how to get started with AWS EMR: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html
 
 ## Quotas
+
+For this tutorial, we will be classifying samples on a cluster with 4 worker machines having 16 CPUs each. In addition, we will need one master machine, which will also have 16 CPUs. Thus the total CPU quota we will need will be 80 CPUs.
+
+
 
 ## Database and samples
 
