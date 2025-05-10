@@ -163,6 +163,8 @@ If the step fails for some reason, there will often be a short popup message in 
 
 While the cluster is running, it will consume various resources such as RAM and disk space on the nodes. These can be viewed on the cluster's **monitoring** tab. For large jobs, a lot of temporary disk space will sometimes be consumed and this can be important to monitor: if the cluster is too small, adding more machines is the easiest way to add more disk space (and run the job more quickly). This can be seen on **Inputs and Outputs**/**Capacity remaining (gigabytes)**. If any one worker node runs out of local disk space, the cluster may stall completely, and the easiest way to get back on track will be to stop the cluster and start again. Such a situation can be identified by watching **Node status**/**MR unhealthy nodes**, which should normally be 0.
 
+For a more detailed view of what Spark is doing, it is also possible to view the Spark UI in realtime while Slacken is running. This is available on the **Applications** tab of the EMR console. Under **Live Application UIs**, select **Spark History Server** to open that in a new browser tab.
+
 ### 2-step classification and other variations
 
 You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../).
