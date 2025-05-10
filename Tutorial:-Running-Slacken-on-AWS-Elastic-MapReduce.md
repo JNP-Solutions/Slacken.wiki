@@ -116,7 +116,7 @@ If you select _use spot purchasing option_, then spot pricing will be used, whic
 
 **Amazon EMR service role**: Choose to create a new service role. Leave the default settings for the new role as they are.
 
-**EC2 instance profile for EMR**: Create a new instance profile. Here we will provide a list of S3 buckets that the cluster will need access to. Add these buckets: `s3://slacken-sbi` (for public Slacken databases) and `s3://my-bucket`, where `s3://my-bucket` is your own preexisting bucket for storing input and output data.
+**EC2 instance profile for EMR**: Create a new instance profile. Here we will provide a list of S3 buckets that the cluster will need access to. Add these buckets: `s3://slacken-sbi` (for public Slacken databases) and `s3://my-bucket`, where `s3://my-bucket` is your own preexisting bucket for storing input and output data. Do not add a trailing slash to the bucket names.
 
 Now you are ready to click **create cluster**. If any error messages occur, go back and resolve them before trying again. If the cluster fails to be created, make sure it is fully terminated before trying to create it again, as you will otherwise run out of quota (it is helpful to wait a few minutes between clusters).
 
@@ -127,6 +127,8 @@ Now that we have a running cluster, we will add a step to classify reads from NG
 While viewing the running cluster (still under the EMR section in the AWS console) go to the **Steps** tab. Click **Add step**.
 
 **Step type**: Spark Application
+
+**Deploy mode**: Cluster mode
 
 **Name**: Slacken
 
@@ -158,6 +160,12 @@ Click Add Step.
 If the step fails for some reason, there will often be a short popup message in the EMR GUI that gives an indication as to what the error is. If the error isn't obvious, it's possible to view the **stdout** and **stderr** logs of the steps. Often, any important error messages will be in the latter. The easiest way to change some parameters and submit the step again after a failure is to clone it. Select the step (using the checkbox to the left of its name) and click the **Clone** button. You can now edit the settings and try to submit again.
 
 ### Viewing the output
+
+To view the realtime output from the Slacken application, such as any status messages, click **stdout** next to the running step.
+
+After the step has successfully completed, output will be created in an s3 bucket. Assuming that your output bucket was `s3://my-bucket`, these files will be: 
+
+
 
 ### Monitoring the cluster
 
