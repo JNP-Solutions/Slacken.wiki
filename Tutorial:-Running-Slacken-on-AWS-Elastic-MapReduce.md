@@ -19,13 +19,27 @@ For this tutorial, we will need the following parts of AWS:
 * S3, which is a cloud data storage platform. Data stored in S3 persists even when EC2 instances are shut down. This is where we will store the input data: the taxonomic index and NGS samples, as well as the output data: classified reads and taxonomic reports.
 * EMR (Elastic MapReduce), which runs big data analytics on clusters. EMR will automatically configure and create clusters consisting of EC2 VMs, to which we can submit Spark jobs such as Slacken. The clusters will only exist for the duration of our jobs.
 
-The following guide describes how to get started with AWS EMR: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html
+The following guide describes how to get started with AWS EMR: [What is EMR?](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html)
 
 ## Quotas
 
 For this tutorial, we will be classifying samples on a cluster with 4 worker machines having 16 CPUs each. In addition, we will need one master machine, which will also have 16 CPUs. Thus the total CPU quota we will need will be 80 CPUs.
+We recommend m7g and m6g machines, specifically m7gd.4xlarge and m6gd.4xlarge, which have about 900 GB of NVMe storage, 16 CPUs, and 64 GB of RAM.
 
+An overview of your quotas can be seen in the part of the AWS console called **Service quotas**.
 
+The following quotas (under the Elastic Compute Cloud (EC2) section) may need to be increased:
+
+* **[Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances]** to 80
+* **All Standard (A, C, D, H, I, M, R, T, Z) Spot Instance Requests** to 80
+
+Increasing these quotas for both spot and on-demand instances gives us more flexibility to configure the EMR cluster using any mix of the two types.
+
+If these are less than 80, submit a request to increase it. (This may take a couple of days as it may have to be reviewed by Amazon.)
+
+Depending on your AWS account, you may also discover as you go along that additional quotas need to be increased. This is a one-time setup process that will need to be done the first time you run an EMR cluster.
+
+For more info see the AWS guide [What is service quotas?](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html).
 
 ## Database and samples
 
@@ -42,6 +56,14 @@ Upload using GUI
 Upload using CLI
 
 ## Creating a cluster
+
+In the **EMR** section of the AWS Console, go to **Clusters** and click **Create cluster**. We will now configure a cluster for the Slacken job.
+
+### Costs 
+
+EMR clusters are billed per second, although the price is quoted per hour per CPU. Thus, if we are running a 80-CPU cluster for 1h, you would be billed for 80 CPUh. If you run it for 6  minutes, you would be billed for 0.1h x 80 = 8 CPUh, and so on. To reduce costs, it is important to turn off the cluster when it is not used. By default the clusters will turn off after 1h of inactivity, so you can reduce costs by turning it off immediately after you finish using it. (However, sometimes they take a while to create, especially with spot instances or when there is high demand, so if you are running multiple jobs in a short interval of time it may be easier to leave the cluster on.)
+
+There is also an additional cost for running EMR itself, and costs are different between different regions. In general, we always recommend experimenting with small jobs initially and gaining confidence about how the costs behave, by checking **Billing and cost management**, before scaling up to a large job. See: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html)
 
 OS and CPU
 
