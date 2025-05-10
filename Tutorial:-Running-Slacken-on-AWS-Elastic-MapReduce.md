@@ -126,8 +126,6 @@ Now that we have a running cluster, we will add a step to classify reads from NG
 
 While viewing the running cluster (still under the EMR section in the AWS console) go to the **Steps** tab. Click **Add step**.
 
-The step type will be a **Custom JAR**. For the name, type Slacken.
-
 **Step type**: Spark Application
 
 **Name**: Slacken
