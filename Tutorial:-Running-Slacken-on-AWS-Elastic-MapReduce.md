@@ -55,23 +55,59 @@ Upload using GUI
 
 Upload using CLI
 
-## Creating a cluster
 
-In the **EMR** section of the AWS Console, go to **Clusters** and click **Create cluster**. We will now configure a cluster for the Slacken job.
 
-### Costs 
+## Costs 
 
-EMR clusters are billed per second, although the price is quoted per hour per CPU. Thus, if we are running a 80-CPU cluster for 1h, you would be billed for 80 CPUh. If you run it for 6  minutes, you would be billed for 0.1h x 80 = 8 CPUh, and so on. To reduce costs, it is important to turn off the cluster when it is not used. By default the clusters will turn off after 1h of inactivity, so you can reduce costs by turning it off immediately after you finish using it. (However, sometimes they take a while to create, especially with spot instances or when there is high demand, so if you are running multiple jobs in a short interval of time it may be easier to leave the cluster on.)
+EMR clusters are billed per second, although the price is quoted per hour per instance. Thus, if we are running a 5-machine cluster for 1h, you would be billed for 5h. If you run it for 6 minutes, you would be billed for 0.1h x 5 = 0.5 h, and so on. To reduce costs, it is important to turn off the cluster when it is not used. By default the clusters will turn off after 1h of inactivity, so you can reduce costs by turning it off immediately after you finish using it. (However, sometimes they take a while to create, especially with spot instances or when there is high demand, so if you are running multiple jobs in a short interval of time it may be easier to leave the cluster on.)
 
 There is also an additional cost for running EMR itself, and costs are different between different regions. In general, we always recommend experimenting with small jobs initially and gaining confidence about how the costs behave, by checking **Billing and cost management**, before scaling up to a large job. See: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html)
 
-OS and CPU
 
-Machine types 
+## Creating a cluster
 
-Permissions
+In the **EMR** section of the AWS Console, go to **Clusters** and click **Create cluster**. We will now configure a cluster for the Slacken job. After the cluster has been configured once, the same configuration can easily be reused in the future.
 
-If the cluster doesn't start 
+### Name and applications
+
+**Name**: Slacken cluster
+
+**EMR release**: We have tested with EMR 7.8.0. Later versions may also work.
+
+**Application bundle**: Custom
+
+Next you will get to tick a series of boxes to select the software to be included on the cluster. We need the following: **Amazon CloudWatchAgent** (for monitoring), and **Spark**. Everything else should be deselected.
+
+**Operating system options**: Amazon Linux release
+
+### Cluster configuration
+
+Select **Uniform instance groups**.
+
+**Primary** instance type: m7gd.4xlarge (if available in your region; otherwise we suggest m6gd.4xlarge or similar machine types as a replacement)
+
+**Core** instance type: m7gd.4xlarge
+
+As you make these selections, the UI will tell you the EC2 on-demand price and the current lowest spot price for your selected machine type. This is quoted per instance (machine) per hour, so multiplying the hourly price by 5 would give the total hourly price for the cluster in this case, where we plan to use one primary instance and 4 core instances.
+ 
+**Task** instance type:
+
+Click "Remove instance group" as we will not need it.
+
+### Cluster scaling and provisioning
+
+For advanced clusters, EMR is able to add and remove machines dynamically as the workload scales up or down. For our case we will use **Set cluster size manually** as this is simpler. 
+
+Set **Core** nodes to 4. 
+
+If you select _use spot purchasing option_, then spot pricing will be used, which will give a lower price but which means that the worker nodes may be interrupted when demand is high, and the cluster may even fail to start. To keep things simpler for this tutorial, we recommend not using the spot purchasing option until you are familiar with EMR.
+
+### Networking
+
+### Cluster logs
+
+### Identity and Access Management (IAM) roles
+
 
 ## Adding the step
 
