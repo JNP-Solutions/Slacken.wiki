@@ -165,7 +165,12 @@ While the cluster is running, it will consume various resources such as RAM and 
 
 ## 2-step classification
 
-You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../../).
+You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../).
 
 ## Submitting steps from the CLI with slacken-aws.sh
+
+By using the AWS CLI (command-line interface) it is possible to create the cluster in the EMR browser UI, and then submit steps to it using your own local scripts. The CLI is available [here](https://aws.amazon.com/cli/).
+
+Once this is installed, follow the instructions in the appropriate section of the [README](../).
+ 
 
