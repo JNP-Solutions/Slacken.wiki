@@ -165,7 +165,10 @@ To view the realtime output from the Slacken application, such as any status mes
 
 After the step has successfully completed, output will be created in an s3 bucket. Assuming that your output bucket was `s3://my-bucket`, these files will be: 
 
+* `s3://my-bucket/sample0_c0.15_classified/all_kreport.txt` - the taxonomic classification overview report.
+* `s3://my-bucket/sample0_c0.15_classified/sample=all` - compressed text files with the classification of each read.
 
+These files can be downloaded using the S3 GUI or the AWS CLI (see below).
 
 ### Monitoring the cluster
 
