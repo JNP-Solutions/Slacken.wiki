@@ -104,10 +104,17 @@ If you select _use spot purchasing option_, then spot pricing will be used, whic
 
 ### Networking
 
+**Subnet** You must select one subnet (availability zone) in the region to launch the cluster in. Some availability zones may not have enough capacity for our selected machine type. If you get this message when launching the cluster, go back and try a different subnet.
+
 ### Cluster logs
+
+**Publish cluster-specific logs to Amazon S3**: We suggest enabling this, as it makes it easier to debug problems when jobs fail. This will however store EMR logs in a separate bucket indefinitely, which incurs a small cost, even when the cluster is turned off. They can be deleted when no longer needed.
 
 ### Identity and Access Management (IAM) roles
 
+**Amazon EMR service role**: Choose to create a new service role if you do not already have one. Leave the default settings for the new role as they are.
+
+**EC2 instance profile for EMR**: Create a new instance profile. Here we will provide a list of S3 buckets that the cluster will need access to. Add these buckets: `s3://slacken-sbi` (for public Slacken databases) and `s3://my-bucket`, where `s3://my-bucket` is your own preexisting bucket for storing input and output data.
 
 ## Adding the step
 
