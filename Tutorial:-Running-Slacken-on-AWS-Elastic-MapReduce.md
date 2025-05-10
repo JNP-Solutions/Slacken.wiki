@@ -146,7 +146,7 @@ s3://slacken-sbi/Slacken-assembly-1.1.0.jar
 
 ```
 taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 -o s3://my-bucket/cami2/sample0 -p 
-s3://slacken-sbi/cami2/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/sample0/anonymous_reads.part_002.fq 
+s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
 ```
 
 Of course, if you uploaded your own samples to an S3 bucket (as uncompressed fasta or fastq files), you can provide their location here.
@@ -155,9 +155,13 @@ Click Add Step.
 
 ## If the step fails
 
+If the step fails for some reason, there will often be a short popup message in the EMR GUI that gives an indication as to what the error is. If the error isn't obvious, it's possible to view the **stdout** and **stderr** logs of the steps. Often, any important error messages will be in the latter. The easiest way to change some parameters and submit the step again after a failure is to clone it. Select the step (using the checkbox to the left of its name) and click the **Clone** button. You can now edit the settings and try to submit again.
+
 ## Viewing the output
 
 ## Monitoring the cluster
+
+While the cluster is running, it will consume various resources such as RAM and disk space on the nodes. These can be viewed on the cluster's **monitoring** tab. For large jobs, a lot of temporary disk space will sometimes be consumed and this can be important to monitor: if the cluster is too small, adding more machines is the easiest way to add more disk space (and run the job more quickly). This can be seen on **Inputs and Outputs**/**Capacity remaining (gigabytes)**. If any one worker node runs out of local disk space, the cluster may stall completely, and the easiest way to get back on track will be to stop the cluster and start again. Such a situation can be identified by watching **Node status**/**MR unhealthy nodes**, which should normally be 0.
 
 ## 2-step classification
 
