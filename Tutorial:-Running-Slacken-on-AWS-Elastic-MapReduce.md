@@ -43,10 +43,11 @@ Depending on your AWS account, you may also discover as you go along that additi
 
 For more info see the AWS guide [What is service quotas?](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html).
 
-## Uploading a sample
+## Creating an S3 bucket
 
-If you wish to classify your own NGS sample, upload it to an S3 bucket in the region where you want to run the cluster. For more info, see the AWS guide [What is AWS S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
+We will need a location for storing the classified outputs. If you do not already have a bucket in the region where the cluster will be run, create a bucket there. For more details, see the AWS guide [What is AWS S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
+If you wish to classify your own NGS sample, also upload it to this bucket.
 The Slacken public S3 bucket also contains some CAMI2 samples that you can use, if you do prefer not to provide your own.
 
 Samples must be uncompressed fastq files (extension .fastq or .fq). Compression, such as .gz or .bz2, is currently not supported.
@@ -184,7 +185,9 @@ dynamic --reads 100 --bracken-length 150 --library s3://slacken-sbi/library/stan
 s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
 ```
 
-This will take a little longer and will need more temporary space on the worker nodes than the regular classification above.
+This performs 2-step classification with the following parameters: confidence threshold (c) 0.15, 2-step heuristic R100, bracken reads length 150.
+
+This will take a little longer and will need more temporary space on the worker nodes than the regular classification above. It will also produce a kmer_distrib file ready for use with Bracken.
 
 For more information on 2-step classification, please see [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
 
