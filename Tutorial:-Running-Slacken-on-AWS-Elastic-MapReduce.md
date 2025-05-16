@@ -171,7 +171,7 @@ While the cluster is running, it will consume various resources such as RAM and 
 
 For a more detailed view of what Spark is doing, it is also possible to view the Spark UI in realtime while Slacken is running. This is available on the **Applications** tab of the EMR console. Under **Live Application UIs**, select **Spark History Server** to open that in a new browser tab.
 
-### 2-step classification and other variations
+## 2-step classification and other variations
 
 You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../).
 
@@ -188,10 +188,9 @@ This will take a little longer and will need more temporary space on the worker 
 
 For more information on 2-step classification, please see [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
 
-### Submitting steps from the CLI with slacken-aws.sh
+## Submitting steps from the CLI with slacken-aws.sh
 
-By using the AWS CLI (command-line interface) it is possible to create the cluster in the EMR browser UI, and then submit steps to it using your own local scripts. The CLI is available [here](https://aws.amazon.com/cli/).
+By using the AWS CLI (command-line interface) it is possible to create the cluster in the EMR browser UI, and then submit steps to it using your own local scripts. The CLI is available [here](https://aws.amazon.com/cli/). For some users this may be easier than running everything from the GUI, especially if you wish to run a lot of steps.
 
-Once this is installed, follow the instructions in the appropriate section of the [README](../).
- 
+Once the AWS CLI is installed, follow the instructions in the appropriate section of the Slacken [README](../).
 
