@@ -1,6 +1,8 @@
-This tutorial will guide you through how do classify NGS samples using Slacken on AWS Elastic MapReduce (EMR). 
-
 (This page is still under construction.)
+
+This tutorial will guide you through the classifying of next-generation sequencing (NGS) samples using Slacken on AWS Elastic MapReduce (EMR). 
+
+As inputs, we will supply one sample from the CAMI2 "strain madness" dataset, as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample.
 
 EMR provides scalable clusters that can run many kinds of big data analytics, among them Spark jobs. For the user, the benefit of running on AWS EMR is that we can deploy large clusters. A large number of machines can operate in parallel, being billed per CPU-second. A cluster with 256 CPUs running for 1 hour will cost as much as a cluster with 512 CPUs running for 30 minutes. Large workloads can thus be completed quickly.
 
@@ -41,27 +43,19 @@ Depending on your AWS account, you may also discover as you go along that additi
 
 For more info see the AWS guide [What is service quotas?](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html).
 
-## Database and samples
+## Uploading a sample
 
-For Slacken to run efficiently, the database and the sample should live in the same region, to avoid slow network traffic between regions.
+If you wish to classify your own NGS sample, upload it to an S3 bucket in the region where you want to run the cluster. For more info, see the AWS guide [What is AWS S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
-Create an S3 bucket in the region where you want to run your cluster. We are storing the public databases in us-east-1, so if you intend to use those, us-east-1 would be our recommended region. However, charges vary by region. If you use a different region, you have the option to copy our database to that region before running the job.
+The Slacken public S3 bucket also contains some CAMI2 samples that you can use, if you do prefer not to provide your own.
 
-Copy database using CLI
-
-Samples must be uncompressed fastq files (extension .fastq or .fq). Compression, such as .gz or .bz2, is currently not supported. 
-
-Upload using GUI
-
-Upload using CLI
-
-
+Samples must be uncompressed fastq files (extension .fastq or .fq). Compression, such as .gz or .bz2, is currently not supported.
 
 ## Costs 
 
 EMR clusters are billed per second, although the price is quoted per hour per instance. Thus, if we are running a 5-machine cluster for 1h, you would be billed for 5h. If you run it for 6 minutes, you would be billed for 0.1h x 5 = 0.5 h, and so on. To reduce costs, it is important to turn off the cluster when it is not used. By default the clusters will turn off after 1h of inactivity, so you can reduce costs by turning it off immediately after you finish using it. (However, sometimes they take a while to create, especially with spot instances or when there is high demand, so if you are running multiple jobs in a short interval of time it may be easier to leave the cluster on.)
 
-There is also an additional cost for running EMR itself, and costs are different between different regions. In general, we always recommend experimenting with small jobs initially and gaining confidence about how the costs behave, by checking **Billing and cost management**, before scaling up to a large job. See: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html). It our experience, can take up to a day for costs to show up in the billing console.
+There is also an additional per second surcharge for running EMR itself, and costs are different between different regions. In general, we always recommend experimenting with small jobs initially and gaining confidence about how the costs behave, by checking **Billing and cost management**, before scaling up to a large job. See: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html). It our experience, can take up to a day for costs to show up in the billing console.
 
 
 ## Creating a cluster
@@ -147,7 +141,8 @@ s3://slacken-sbi/Slacken-assembly-1.1.0.jar
 **Arguments**:
 
 ```
-taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 -o s3://my-bucket/cami2/sample0 -p 
+taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 
+-o s3://my-bucket/cami2/sample0 -p 
 s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
 ```
 
@@ -179,6 +174,19 @@ For a more detailed view of what Spark is doing, it is also possible to view the
 ### 2-step classification and other variations
 
 You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../).
+
+For example, Slacken supports 2-step classification, an improvement on the original Kraken 2 method. To run 2-step classification, follow the instructions in [Running a step](#running-a-step) above, but change the arguments to the following:
+
+```
+taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 
+-o s3://my-bucket/cami2/sample0 -p --
+dynamic --reads 100 --bracken-length 150 --library s3://slacken-sbi/library/standard-224c 
+s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
+```
+
+This will take a little longer and will need more temporary space on the worker nodes than the regular classification above.
+
+For more information on 2-step classification, please see [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
 
 ### Submitting steps from the CLI with slacken-aws.sh
 
