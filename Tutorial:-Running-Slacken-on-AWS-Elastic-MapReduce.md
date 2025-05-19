@@ -2,7 +2,7 @@ This tutorial will guide you through the classifying of next-generation sequenci
 
 This tutorial is written from the point of view of users who know Kraken 2 but are unfamiliar with Spark and EMR. It is helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud (please see the [Slacken README](../). Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful.
 
-As inputs, we will supply one sample from the CAMI2 "strain madness" dataset (or, optionally, your own sample), as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample.
+As inputs, we will supply one sample from the CAMI2 "strain madness" dataset (or, optionally, your own sample), as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample. We will use the standard index, which corresponds to the genomes in the Kraken 2 standard database.
 
 EMR provides scalable clusters that can run many kinds of big data analytics, among them Spark jobs. For the user, the benefit of running on AWS EMR is that we can deploy large clusters. A large number of machines can operate in parallel, being billed per CPU-second. A cluster with 256 CPUs running for 1 hour will cost as much as a cluster with 512 CPUs running for 30 minutes. Large workloads can thus be completed quickly.
 
@@ -167,7 +167,7 @@ These files can be downloaded using the S3 GUI or the AWS CLI (see below).
 
 ### Monitoring the cluster
 
-While the cluster is running, it will consume various resources such as RAM and disk space on the nodes. These can be viewed on the cluster's **monitoring** tab. For large jobs, a lot of temporary disk space will sometimes be consumed and this can be important to monitor: if the cluster is too small, adding more machines is the easiest way to add more disk space (and run the job more quickly). This can be seen on **Inputs and Outputs**/**Capacity remaining (gigabytes)**. If any one worker node runs out of local disk space, the cluster may stall completely, and the easiest way to get back on track will be to stop the cluster and start again. Such a situation can be identified by watching **Node status**/**MR unhealthy nodes**, which should normally be 0.
+While the cluster is running, it will consume various resources such as RAM and disk space on the nodes. These can be viewed on the cluster's **monitoring** tab. For large jobs, a lot of temporary disk space will sometimes be consumed. This can be viewed on **Inputs and Outputs**/**Capacity remaining (gigabytes)**, which is a total across all machines in the cluster. If any one worker node runs out of local disk space, the cluster may stall completely, and the easiest way to get back on track will be to stop the cluster and start again with more machines. Such a situation may also be identified by watching **Node status**/**MR unhealthy nodes**, which should normally be 0.
 
 For a more detailed view of what Spark is doing, it is also possible to view the Spark UI in realtime while Slacken is running. This is available on the **Applications** tab of the EMR console. Under **Live Application UIs**, select **Spark History Server** to open that in a new browser tab.
 
