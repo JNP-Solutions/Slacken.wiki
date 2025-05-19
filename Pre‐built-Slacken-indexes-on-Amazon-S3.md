@@ -32,3 +32,6 @@ We provide a small set of NGS metagenomic samples from the [CAMI2 project](https
 
 The samples are available in `s3://slacken/sample/cami2/` and come from the "strain madness" sample family. Each sample contains two FASTQ files with paired-end reads, `anonymous_reads.part_001.fq` and `anonymous_reads.part_002.fq`.
 
+## Slacken software
+
+The Slacken application JAR is available in `s3://slacken/tools`, to simplify using this dataset on EMR. 
