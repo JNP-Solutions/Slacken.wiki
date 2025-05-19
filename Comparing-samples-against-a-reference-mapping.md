@@ -17,7 +17,7 @@ Individual read classifications can get large, so we currently do not keep them 
 
 The compare step compares a classification of an individual sample against a reference. It's possible to compare multiple classifications at once, so that e.g. multiple confidence scores can be compared simultaneously.
 
-`submit-slacken.sh compare --help` gives basic help for the syntax of the compare command. The relevant code is in `com.jnpersson.slacken.analysis.MappingComparison`.
+`slacken.sh compare --help` gives basic help for the syntax of the compare command. The relevant code is in `com.jnpersson.slacken.analysis.MappingComparison`.
 
 This job will do a per-taxon comparison and a per-read comparison. The per-taxon comparison calculates FP, FN, TP etc. 
 The per-read comparison calculates FP, FN, TP etc. and also VP ("vague" positive) as well as an index value for each read (see Wright et al 2023) measuring how many steps above the true classification a read has been classified, if it is vague.
