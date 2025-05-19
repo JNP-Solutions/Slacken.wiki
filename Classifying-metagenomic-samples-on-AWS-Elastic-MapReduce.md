@@ -194,5 +194,5 @@ For more information on 2-step classification, please see [our paper](https://ww
 
 By using the AWS CLI (command-line interface) it is possible to create the cluster in the EMR browser UI, and then submit steps to it using your own local scripts. The CLI is available [here](https://aws.amazon.com/cli/). For some users this may be easier than running everything from the GUI, especially if you wish to run a lot of steps.
 
-Once the AWS CLI is installed, follow the instructions in the appropriate section of the Slacken [README](../).
+Once the AWS CLI is installed, follow the instructions in the [appropriate section of the Slacken README](../#running-on-aws-elastic-mapreduce-or-large-clusters).
 
