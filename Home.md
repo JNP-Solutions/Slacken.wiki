@@ -8,7 +8,7 @@ Welcome to the Slacken wiki.
 
 [[Classifying metagenomic samples on AWS Elastic MapReduce]]
 
-[[Pre-built Slacken indexes on AWS S3]]
+[[Pre-built Slacken indexes on Amazon S3]]
 
 [[AWS EMR best practices]]
 
