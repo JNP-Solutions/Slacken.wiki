@@ -1,8 +1,6 @@
-(This page is still under construction.)
-
 This tutorial will guide you through the classifying of next-generation sequencing (NGS) samples using Slacken on AWS Elastic MapReduce (EMR). 
 
-As inputs, we will supply one sample from the CAMI2 "strain madness" dataset, as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample.
+As inputs, we will supply one sample from the CAMI2 "strain madness" dataset (or, optionally, your own sample), as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample.
 
 EMR provides scalable clusters that can run many kinds of big data analytics, among them Spark jobs. For the user, the benefit of running on AWS EMR is that we can deploy large clusters. A large number of machines can operate in parallel, being billed per CPU-second. A cluster with 256 CPUs running for 1 hour will cost as much as a cluster with 512 CPUs running for 30 minutes. Large workloads can thus be completed quickly.
 
@@ -10,6 +8,8 @@ Please note that most of the steps described here will incur some kind of cost. 
 
 This tutorial is written from the point of view of users who know Kraken 2 but are unfamiliar with Spark and EMR.
 We will assume familiarity with the basic concepts of Kraken 2 sample classification. It is also helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud. Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful.
+
+More background on Slacken may be found in [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
 
 ## Prerequisites
 
@@ -97,7 +97,7 @@ For advanced clusters, EMR is able to add and remove machines dynamically as the
 
 Set **Core** nodes to 4. This will give us 4 instances with 16 CPUs each.
 
-If you select _use spot purchasing option_, then spot pricing will be used, which will give a lower price but which means that the worker nodes may be interrupted when demand is high, and the cluster may even fail to start. To keep things simpler for this tutorial, we recommend not using the spot purchasing option until you are familiar with EMR.
+If you select _use spot purchasing option_, then spot pricing will be used, which will give a lower price. However, spot nodes may be interrupted when demand is high, and the cluster may even fail to start. To keep things simple for this tutorial, we recommend not using the spot purchasing option until you are familiar with EMR.
 
 ### Networking
 
@@ -143,7 +143,7 @@ s3://slacken-sbi/Slacken-assembly-1.1.0.jar
 
 ```
 taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 
--o s3://my-bucket/cami2/sample0 -p 
+-o s3://my-bucket/sample0 -p 
 s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
 ```
 
@@ -174,13 +174,13 @@ For a more detailed view of what Spark is doing, it is also possible to view the
 
 ## 2-step classification and other variations
 
-You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../).
+You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../). The arguments supplied to Slacken on AWS EMR are exactly the same as the ones you would use locally, except that file paths will typically refer to S3 instead.
 
 For example, Slacken supports 2-step classification, an improvement on the original Kraken 2 method. To run 2-step classification, follow the instructions in [Running a step](#running-a-step) above, but change the arguments to the following:
 
 ```
 taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 
--o s3://my-bucket/cami2/sample0 -p --
+-o s3://my-bucket/sample0 -p --
 dynamic --reads 100 --bracken-length 150 --library s3://slacken-sbi/library/standard-224c 
 s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
 ```
