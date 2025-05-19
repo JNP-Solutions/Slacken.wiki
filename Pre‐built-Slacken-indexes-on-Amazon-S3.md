@@ -1,4 +1,4 @@
-This page details the structure of the AWS Open Data dataset "Metagenomic Indexes for Slacken" available for public access on Amazon S3.
+This page details the structure of the AWS Open Data dataset "Metagenomic Indexes for Slacken" available for public access on Amazon S3. A [tutorial](https://github.com/JNP-Solutions/Slacken/wiki/Classifying-metagenomic-samples-on-AWS-Elastic-MapReduce) on how to use this data on AWS EMR is available.
 
 (This is still a work under construction.)
 
