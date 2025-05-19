@@ -4,7 +4,7 @@ This page details the structure of the AWS Open Data dataset "Metagenomic Indexe
 
 ## Indexes
 
-The Slacken indexes are based on a set of genomes from [NCBI RefSeq](https://www.ncbi.nlm.nih.gov/refseq/), like Kraken 2. Currently we provide indexes based on RefSeq version 224 (this number is indicated in the index names). We aim to update the indexes regularly as newer versions of RefSeq become available.
+The Slacken indexes are based on a set of genomes from [NCBI RefSeq](https://www.ncbi.nlm.nih.gov/refseq/), like Kraken 2. Currently we provide indexes based on RefSeq version 224 (this number is indicated in the index names). We aim to update the indexes regularly as newer versions of RefSeq become available. Indexes are available in `s3://slacken/index`.
 
 ### Standard-224
 
