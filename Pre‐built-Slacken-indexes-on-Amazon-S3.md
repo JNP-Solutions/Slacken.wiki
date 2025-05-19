@@ -18,7 +18,7 @@ Available at `s3://slacken/index/rspc-224`. This index contains all sequences fr
 | Standard-224      | Refseq archaea, bacteria, viral, plasmid, human<sup>1</sup>, UniVec_Core                                                | 19/05/2025  | 198                | 130              | [.tar.gz](#) | [link](#) | [.txt](#) | [.txt](#) | [.md5](#) |
 | rspc-224     | All<sup>2</sup> Refseq taxa         | 19/05/2025  | 1800                | 1900             | N/A | [link](#) | [.txt](#) | [.txt](#) | N/A |
 
-1. Human libraries in Standard-224 are created with the --no-mask argument.
+1. The human genome in the Standard library is indexed without low complexity masking (no k2mask), as in Kraken 2. 
 2. Preferring complete genomes wherever available and incomplete genomes otherwise. Rspc-224 is a superset of Standard-224.
 
 ### Contents of each index
