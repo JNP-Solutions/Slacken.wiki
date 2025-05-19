@@ -92,7 +92,7 @@ Click "Remove instance group" as we will not need it.
 
 ### Cluster scaling and provisioning
 
-For advanced clusters, EMR is able to add and remove machines dynamically as the workload scales up or down. For our case we will use **Set cluster size manually** as this is simpler. 
+For our case we will use **Set cluster size manually** as this is simplest. Advanced users may wish to use the various auto-scaling options for clusters.
 
 Set **Core** nodes to 4. This will give us 4 instances with 16 CPUs each.
 
