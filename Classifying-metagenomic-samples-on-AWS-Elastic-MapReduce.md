@@ -24,6 +24,8 @@ The following guide describes how to get started with AWS EMR: [What is EMR?](ht
 
 ## Quotas
 
+Most AWS services have some kind of per-user quota associated to limit resource consumption. This is helpful as a safeguard against unexpected costs, as for example a 10,000 CPU cluster created by mistake would cost a lot of money per hour to run.
+
 For this tutorial, we will be classifying samples on a cluster with 4 worker machines having 16 CPUs each. In addition, we will need one master machine, which will also have 16 CPUs. Thus the total CPU quota we will need will be 80 CPUs.
 We recommend m7g and m6g machines, specifically m7gd.4xlarge and m6gd.4xlarge, which have about 900 GB of NVMe storage, 16 CPUs, and 64 GB of RAM.
 
@@ -36,7 +38,7 @@ The following quotas (under the Elastic Compute Cloud (EC2) section) may need to
 
 Increasing these quotas for both spot and on-demand instances gives us more flexibility to configure the EMR cluster using any mix of the two types.
 
-If these are less than 80, submit a request to increase it. (This may take a couple of days as it may have to be reviewed by Amazon.) The quotas are separate for each region, so make sure to request quota for the region you intend to run the cluster in (if in doubt, we recommend us-east-1 for this tutorial since the databases are hosted there).
+If these are less than 80, submit a request to increase them. The quotas are separate for each region, so make sure to request quota for the region you intend to run the cluster in (if in doubt, we recommend us-east-1 for this tutorial since the databases are hosted there).
 
 Depending on your AWS account, you may also discover as you go along that additional quotas need to be increased. This is a one-time setup process that will need to be done the first time you run an EMR cluster.
 
