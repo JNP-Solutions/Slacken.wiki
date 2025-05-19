@@ -1,7 +1,6 @@
-This tutorial will guide you through the classifying of next-generation sequencing (NGS) metagenomic samples using Slacken on AWS Elastic MapReduce (EMR). 
+This tutorial will guide you through the classifying of next-generation sequencing (NGS) metagenomic samples using Slacken on AWS Elastic MapReduce (EMR). Slacken is a Spark-based tool that improves on the Kraken 2 algorithm.
 
-It is written from the point of view of users who know Kraken 2 but are unfamiliar with Spark and EMR.
-We will assume familiarity with the basic concepts of Kraken 2 sample classification. It is also helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud. Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful.
+This tutorial is written from the point of view of users who know Kraken 2 but are unfamiliar with Spark and EMR. It is helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud (please see the [Slacken README](../). Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful.
 
 As inputs, we will supply one sample from the CAMI2 "strain madness" dataset (or, optionally, your own sample), as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample.
 
