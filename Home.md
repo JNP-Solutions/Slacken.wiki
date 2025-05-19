@@ -6,9 +6,9 @@ Welcome to the Slacken wiki.
 
 ## AWS
 
-[[Tutorial: Running Slacken on AWS Elastic MapReduce]]
+[[Classifying metagenomic samples on AWS Elastic MapReduce]]
 
-[[Public Slacken indexes on AWS S3]]
+[[Pre-built Slacken indexes on AWS S3]]
 
 [[AWS EMR best practices]]
 
