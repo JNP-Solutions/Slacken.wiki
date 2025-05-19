@@ -13,6 +13,14 @@ Available at `s3://slacken/index/standard-224`. This index contains the same seq
 ### RefSeq Prefer Complete (RSPC) 224
 Available at `s3://slacken/index/rspc-224`. This index contains all sequences from RefSeq, except that when a complete genome is available for a taxon (or a chromosome/set of chromosomes), we do not include incomplete genomes for that taxon. This is to avoid contaminating well-studied taxa with low quality genomes, but still provide the ability to identify unusual taxa when complete genomes are not available.
 
+| Index | Contains                                                   | Date      | Genome Library Size (GB) | Index size (GB) | HTTPS URL | S3 URL | Minimizer Inspect | Genomes Inspect | MD5   |
+|------------|------------------------------------------------------------|-----------|--------------------|------------------|-----------|---|---------|---------|-------|
+| Standard-224      | Refseq archaea, bacteria, viral, plasmid, human<sup>1</sup>, UniVec_Core                                                | 19/05/2025  | 198                | 130              | [.tar.gz](#) | [link](#) | [.txt](#) | [.txt](#) | [.md5](#) |
+| rspc-224     | All<sup>2</sup> Refseq taxa         | 19/05/2025  | 1800                | 1900             | N/A | [link](#) | [.txt](#) | [.txt](#) | N/A |
+
+1. Human libraries in Standard-224 are created with the --no-mask argument.
+2. Preferring complete genomes wherever available and incomplete genomes otherwise. Rspc-224 is a superset of Standard-224.
+
 ### Contents of each index
 
 Each index directory contains the following:
