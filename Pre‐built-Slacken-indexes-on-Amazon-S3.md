@@ -33,6 +33,8 @@ Each index directory contains the following:
 * **library** - the genomes used to build this index. Also required for 2-step classification with Slacken, and to compute Bracken weights.
 * **seqid2taxid.map** - the mapping from genomes to taxon IDs used to build this index. Also required for 2-step classification with Slacken, and to compute Bracken weights.
 
+The name idx_35_31_s7 reflects the default parameters of Kraken 2: 31-minimizers of 35-mers, using a spaced seed mask with 7 gaps.
+
 ## Metagenomic samples for testing
 
 We provide a small set of NGS metagenomic samples from the [CAMI2 project](https://www.nature.com/articles/s41592-022-01431-4) for testing. These are provided to aid technical evaluation of the indexes in this dataset. Unlike the samples described in our Slacken paper, these samples are not filtered at the species level.
