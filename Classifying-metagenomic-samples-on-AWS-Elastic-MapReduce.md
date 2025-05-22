@@ -113,7 +113,7 @@ If you select _use spot purchasing option_, then spot pricing will be used, whic
 
 **Amazon EMR service role**: Choose to create a new service role. Leave the default settings for the new role as they are.
 
-**EC2 instance profile for EMR**: Create a new instance profile. Here we will provide a list of S3 buckets that the cluster will need access to. Add these buckets: `s3://slacken-sbi` (for public Slacken databases) and `s3://my-bucket`, where `s3://my-bucket` is your own preexisting bucket for storing input and output data. Do not add a trailing slash to the bucket names.
+**EC2 instance profile for EMR**: Create a new instance profile. Here we will provide a list of S3 buckets that the cluster will need access to. Add these buckets: `s3://slacken` (for public Slacken databases) and `s3://my-bucket`, where `s3://my-bucket` is your own preexisting bucket for storing input and output data. Do not add a trailing slash to the bucket names.
 
 Now you are ready to click **create cluster**. If any error messages occur, go back and resolve them before trying again. If the cluster fails to be created, make sure it is fully terminated before trying to create it again, as you will otherwise run out of quota (it is helpful to wait a few minutes between clusters).
 
@@ -132,7 +132,7 @@ While viewing the running cluster (still under the EMR section in the AWS consol
 **Application location**: 
 
 ```
-s3://slacken-sbi/Slacken-assembly-1.1.0.jar
+s3://slacken/tool/Slacken-assembly-1.1.0.jar
 ```
 
 **Spark-submit options**:
@@ -144,9 +144,9 @@ s3://slacken-sbi/Slacken-assembly-1.1.0.jar
 **Arguments**:
 
 ```
-taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 
+taxonIndex s3://slacken/index/standard-224/idx_35_31_s7 classify -c 0.15 
 -o s3://my-bucket/sample0 -p 
-s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
+s3://slacken/sample/cami2/sample0/anonymous_reads.part_001.fq s3://slacken/cami2/sample0/anonymous_reads.part_002.fq 
 ```
 
 Of course, if you uploaded your own samples to an S3 bucket (as uncompressed fasta or fastq files), you can provide their location here.
@@ -181,10 +181,10 @@ You can run any type of Slacken task on EMR, such as multi-sample classification
 For example, Slacken supports 2-step classification, an improvement on the original Kraken 2 method. To run 2-step classification, follow the instructions in [Running a step](#running-a-step) above, but change the arguments to the following:
 
 ```
-taxonIndex s3://slacken-sbi/library/standard-224c/std_35_31_s7 classify -c 0.15 
+taxonIndex s3://slacken/index/standard-224/idx_35_31_s7 classify -c 0.15 
 -o s3://my-bucket/sample0 -p --
-dynamic --reads 100 --bracken-length 150 --library s3://slacken-sbi/library/standard-224c 
-s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_001.fq s3://slacken-sbi/cami2/strain/sample0/anonymous_reads.part_002.fq 
+dynamic --reads 100 --bracken-length 150 --library s3://slacken/index/standard-224
+s3://slacken/sample/cami2/sample0/anonymous_reads.part_001.fq s3://slacken/sample/cami2/sample0/anonymous_reads.part_002.fq 
 ```
 
 This performs 2-step classification with the following parameters: confidence threshold (c) 0.15, 2-step heuristic R100, bracken reads length 150.
