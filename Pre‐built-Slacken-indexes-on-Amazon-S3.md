@@ -1,7 +1,5 @@
 This page details the structure of the AWS Open Data dataset "Metagenomic Indexes for Slacken" available for public access on Amazon S3. A [tutorial](https://github.com/JNP-Solutions/Slacken/wiki/Classifying-metagenomic-samples-on-AWS-Elastic-MapReduce) on how to use this data on AWS EMR is available.
 
-(This is still a work under construction.)
-
 ## Indexes
 
 The Slacken indexes are based on genomes from [NCBI RefSeq](https://www.ncbi.nlm.nih.gov/refseq/), as with Kraken 2. Currently we provide indexes based on RefSeq version 224 (this number is indicated in the index names). We aim to update the indexes regularly as newer versions of RefSeq become available. Indexes are available in `s3://slacken/index`.
@@ -15,8 +13,8 @@ Available at `s3://slacken/index/rspc-224`. This index contains all sequences fr
 
 | Index | Contains                                                   | Date      | Genome Library Size (GB) | Index size (GB) | HTTPS URL | S3 URL | Minimizer Inspect | Genomes Inspect | MD5   |
 |------------|------------------------------------------------------------|-----------|--------------------|------------------|-----------|---|---------|---------|-------|
-| Standard-224      | Refseq archaea, bacteria, viral, plasmid, human<sup>1</sup>, UniVec_Core                                                | 19/05/2025  | 198                | 130              | [.tar.gz](#) | [link](#) | [.txt](#) | [.txt](#) | [.md5](#) |
-| rspc-224     | All Refseq taxa         | 19/05/2025  | 1800                | 1900             | N/A | [link](#) | [.txt](#) | [.txt](#) | N/A |
+| Standard-224      | Refseq archaea, bacteria, viral, plasmid, human<sup>1</sup>, UniVec_Core                                                | 19/05/2025  | 198                | 130              | [.tar.gz](https://s3.amazonaws.com/slacken/index/standard-224.tar.gz) | [link](s3://slacken/index/standard-224) | [.txt](https://s3.amazonaws.com/slacken/index/standard-224/idx_35_31_s7_min_report.txt) | [.txt](https://s3.amazonaws.com/slacken/index/standard-224/idx_35_31_s7_genome_report.txt) | [.md5](#) |
+| rspc-224     | All Refseq taxa         | 19/05/2025  | 1800                | 1900             | N/A | [link](s3://slacken/index/rspc-224) | [.txt](https://s3.amazonaws.com/slacken/index/rspc/idx_35_31_s7_min_report.txt)| [.txt](https://s3.amazonaws.com/slacken/index/rspc-224/idx_35_31_s7_genome_report.txt) | N/A |
 
 1. The human genome in the Standard library is indexed without low complexity masking (no k2mask), as in Kraken 2. 
 
