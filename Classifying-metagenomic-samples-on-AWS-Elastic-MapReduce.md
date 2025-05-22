@@ -57,8 +57,9 @@ Samples must be uncompressed fastq files (extension .fastq or .fq). Compression,
 
 EMR clusters are billed per second, although the price is quoted per hour per instance. Thus, if we are running a 5-machine cluster for 1h, you would be billed for 5h. If you run it for 6 minutes, you would be billed for 0.1h x 5 = 0.5 h, and so on. To reduce costs, it is important to turn off the cluster when it is not used. By default the clusters will turn off after 1h of inactivity, so you can reduce costs by turning it off immediately after you finish using it. (However, sometimes they take a while to create, especially with spot instances or when there is high demand, so if you are running multiple jobs in a short interval of time it may be easier to leave the cluster on.)
 
-There is also an additional per second surcharge for running EMR itself, and costs are different between different regions. In general, we always recommend experimenting with small jobs initially and gaining confidence about how the costs behave, by checking **Billing and cost management**, before scaling up to a large job. See: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html). It our experience, can take up to a day for costs to show up in the billing console.
+There is also a small surcharge for running EMR itself, and costs are different between different regions. In general, we always recommend experimenting with small jobs initially and gaining confidence about how the costs behave, by checking **Billing and cost management**, before scaling up to a large job. See: [What is AWS Billing and Cost Management?](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html). It our experience, can take up to a day for costs to show up in the billing console.
 
+As of May 2025, the on-demand price for m7gd.4xlarge in us-east-1 was $0.85/h, which would mean a cost of 5 x 0.85 = $4.25/h for a cluster with 4+1 machines (4 workers and 1 primary). 
 
 ## Creating a cluster
 
