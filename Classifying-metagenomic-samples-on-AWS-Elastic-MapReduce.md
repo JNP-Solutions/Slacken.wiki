@@ -146,7 +146,7 @@ s3://slacken/tool/Slacken-assembly-1.1.0.jar
 ```
 taxonIndex s3://slacken/index/standard-224/idx_35_31_s7 classify -c 0.15 
 -o s3://my-bucket/sample0 -p 
-s3://slacken/sample/cami2/sample0/anonymous_reads.part_001.fq s3://slacken/cami2/sample0/anonymous_reads.part_002.fq 
+s3://slacken/sample/cami2/sample0/anonymous_reads.part_001.fq s3://slacken/sample/cami2/sample0/anonymous_reads.part_002.fq 
 ```
 
 Of course, if you uploaded your own samples to an S3 bucket (as uncompressed fasta or fastq files), you can provide their location here.
