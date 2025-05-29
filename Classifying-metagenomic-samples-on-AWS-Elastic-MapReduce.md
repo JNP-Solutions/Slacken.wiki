@@ -180,6 +180,12 @@ While the cluster is running, it will consume various resources such as RAM and 
 
 For a more detailed view of what Spark is doing, it is also possible to view the Spark UI in realtime while Slacken is running. This is available on the **Applications** tab of the EMR console. Under **Live Application UIs**, select **Spark History Server** to open that in a new browser tab.
 
+### Terminating the cluster
+
+After the step has finished, you may want to run other steps on the same cluster. When finished, don't forget to click the **Terminate** button in the upper right corner to shut the cluster down. Output files stored in S3 will persist even after the cluster has been deleted.
+
+If you forget to terminate the cluster, it will by default be automatically terminated one hour after the last step in the queue has finished.
+
 ## 2-step classification and other variations
 
 You can run any type of Slacken task on EMR, such as multi-sample classification, 2-step classification, index building, and bracken weights. For more details please refer to the Slacken [README](../). The arguments supplied to Slacken on AWS EMR are exactly the same as the ones you would use locally, except that file paths will typically refer to S3 instead.
