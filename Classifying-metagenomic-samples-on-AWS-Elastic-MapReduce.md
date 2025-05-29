@@ -61,6 +61,12 @@ There is also a small surcharge for running EMR itself, and costs are different 
 
 As of May 2025, the on-demand price for m7gd.4xlarge in us-east-1 was $0.85/h, which would mean a cost of 5 x 0.85 = $4.25/h for a cluster with 4+1 machines (4 workers and 1 primary). 
 
+## Choosing the cluster size
+
+For Slacken, the most important factor when deciding the number of machines in the cluster is the total amount of temporary disk space on the nodes. For example, each m7gd.4xlarge instance has 900 GB of space, so 4 worker instances give slightly less than 4 TB of total space.
+
+The amount of space required is a factor of the index size (rspc is larger than standard), the size and number of samples being analysed (during multi-sample classification), and the task being run. Index building, Bracken weights and 2-step classification require more space than 1-step classification. If in doubt, we recommend roughly 4 TB as a starting point for the standard index, and 16 TB (16 worker instances in this example) as a starting point for the rspc index.
+
 ## Creating a cluster
 
 In the **EMR** section of the AWS Console, go to **Clusters** and click **Create cluster**. We will now configure a cluster for the Slacken job. After the cluster has been configured once, the same configuration can easily be reused in the future.
