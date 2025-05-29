@@ -1,14 +1,13 @@
 This tutorial will guide you through the classifying of next-generation sequencing (NGS) metagenomic samples using Slacken on AWS Elastic MapReduce (EMR). Slacken is a Spark-based tool that improves on the Kraken 2 algorithm.
 
-This tutorial is written from the point of view of users who know Kraken 2 but are unfamiliar with Spark and EMR. It is helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud (please see the [Slacken README](../). Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful.
+This tutorial is written from the point of view of users who know Kraken 2 but new to Slacken, and who are unfamiliar with Spark and EMR. It is helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud (please see the [Slacken README](../). Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful. More background on Slacken may be found in [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
+
 
 As inputs, we will supply one sample from the CAMI2 "strain madness" dataset (or, optionally, your own sample), as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample. We will use the standard index, which corresponds to the genomes in the Kraken 2 standard database.
 
 EMR provides scalable clusters that can run many kinds of big data analytics, among them Spark jobs. For the user, the benefit of running on AWS EMR is that we can deploy large clusters. A large number of machines can operate in parallel, being billed per CPU-second. A cluster with 256 CPUs running for 1 hour will cost as much as a cluster with 512 CPUs running for 30 minutes. Large workloads can thus be completed quickly.
 
 Please note that most of the steps described here will incur some kind of cost. We are not affiliated with Amazon and do not receive money when you use their services or follow the steps described in this tutorial.
-
-More background on Slacken may be found in [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
 
 ## Prerequisites
 
