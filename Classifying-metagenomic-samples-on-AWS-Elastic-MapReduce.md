@@ -22,7 +22,7 @@ For this tutorial, we will need the following parts of AWS:
 
 The following guide describes how to get started with AWS EMR: [What is EMR?](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html)
 
-## Quotas
+### Quotas
 
 Most AWS services have some kind of per-user quota associated to limit resource consumption. This is helpful as a safeguard against unexpected costs, as for example a 10,000 CPU cluster created by mistake would cost a lot of money per hour to run.
 
@@ -44,7 +44,7 @@ Depending on your AWS account, you may also discover as you go along that additi
 
 For more info see the AWS guide [What is service quotas?](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html).
 
-## Creating an S3 bucket
+### Creating an S3 bucket
 
 We will need a location for storing the classified outputs. If you do not already have a bucket in the region where the cluster will be run, create a bucket there. For more details, see the AWS guide [What is AWS S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
