@@ -1,6 +1,6 @@
 This tutorial will guide you through the classifying of next-generation sequencing (NGS) metagenomic samples using Slacken on AWS Elastic MapReduce (EMR). Slacken is a Spark-based tool that improves on the Kraken 2 algorithm.
 
-This tutorial is written from the point of view of users who know Kraken 2 but new to Slacken, and who are unfamiliar with Spark and EMR. It is helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud (please see the [Slacken README](../). Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful. More background on Slacken may be found in [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
+This tutorial is written from the point of view of users who know Kraken 2 but new to Slacken, and who are unfamiliar with Spark and EMR. It is helpful to run Slacken locally on a standalone machine before attempting to run it in the cloud (please see the [Slacken README](../). Although we assume little experience with AWS, basic experience using EC2 and S3 would be helpful. More background on Slacken may be found in [the 2025 Slacken paper](https://academic.oup.com/nargab/article/7/2/lqaf076/8158581).
 
 
 As inputs, we will supply one sample from the CAMI2 "strain madness" dataset (or, optionally, your own sample), as well as a Slacken index available in a public S3 bucket. The outputs will be read classifications and taxonomic profiles for the sample. We will use the standard index, which corresponds to the genomes in the Kraken 2 standard database.
@@ -202,7 +202,7 @@ This performs 2-step classification with the following parameters: confidence th
 
 This will take a little longer and will need more temporary space on the worker nodes than the regular classification above. It will also produce a kmer_distrib file ready for use with Bracken.
 
-For more information on 2-step classification, please see [our paper](https://www.biorxiv.org/content/10.1101/2024.12.22.629657).
+For more information on 2-step classification, please see [the 2025 Slacken paper](https://academic.oup.com/nargab/article/7/2/lqaf076/8158581).
 
 ## Submitting steps from the CLI with slacken-aws.sh
 
