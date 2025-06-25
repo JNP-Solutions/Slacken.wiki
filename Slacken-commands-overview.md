@@ -61,6 +61,7 @@ Classify genomic sequences.
 
 ### classify2
 
+```
 Two-step classification using a static and a dynamic index (built on the fly).
   -b, --bracken-length  <arg>    Read length for building bracken weights
       --classify-with-gold       Instead of detecting taxa, construct a dynamic
